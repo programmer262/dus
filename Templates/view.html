@@ -1,0 +1,67 @@
+{% extends 'main.html' %}{% load static %} {% block content %}
+            <h1><a href="{% url 'store' %}"><i style='font-size:24px' class='fas'>&#xf0a8;</i>
+Back to store</a></h1>
+            <button onclick="topFunction()" id="myBtn" title="Go to top"><i style='font-size:24px' class='far'>&#xf35b;</i>
+</button>
+
+{% for product in products %}
+      <img style="width: 100%;height:auto;" class="thumbnail" src="{{product.imageURL}}" alt="Product">
+   <div class="box-element product">
+                <button data-product="{{product.id}}" data-action="add" class="btn btn-outline-secondary add-btn update-cart">
+                <i style="float: left;font-size:24px" class="far">&#xf09d;</i>
+                Add to cart
+            </button>  <h4 style="  display: inline;
+float: right;">${{product.price|floatformat:2}}</h4>
+
+                
+
+</div><br><br><br>   <br><br>
+    {% endfor %}
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script type="text/javascript">//Get the button:
+mybutton = document.getElementById("myBtn");
+
+// When the user scrolls down 20px from the top of the document, show the button
+window.onscroll = function() {scrollFunction()};
+
+function scrollFunction() {
+  if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 300) {
+    mybutton.style.display = "block";
+  } else {
+    mybutton.style.display = "none";
+  }
+}
+
+// When the user clicks on the button, scroll to the top of the document
+function topFunction() {
+  document.body.scrollTop = 0; // For Safari
+  document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
+}</script>
+{% endblock content %}

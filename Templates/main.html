@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <title>Developers United store model</title>
+    <link href='https://fonts.googleapis.com/css?family=Audiowide' rel='stylesheet'>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href='https://fonts.googleapis.com/css?family=Calligraffitti' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Quantico' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Sedgwick Ave Display' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Beth Ellen' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Play' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Pattaya' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Piedra' rel='stylesheet'>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+    <script src='https://kit.fontawesome.com/a076d05399.js'></script>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/main1.css' %}">
+<style type="text/css">
+.mb-2, .my-2 {
+    margin-bottom: .5rem!important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#dropdownMenuButton {
+color: black;}
+.mr-auto, .mx-auto {
+    margin-right: auto!important;
+    display: flex;
+    flex-wrap: nowrap;
+    align-content: center;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+input{
+  font-family: 'Play';
+}
+.items-captions{
+  font-family: 'Play';
+}
+.summary{
+  font-family: 'Calligraffitti';
+  text-align: center;
+}
+nav{
+  margin: 0;
+  background-color: white;
+  color: black;
+}
+  html{
+    scroll-behavior: smooth;
+  }
+  .nav-item{
+    font-family: 'Beth ellen';
+  }
+  .dropdown{
+    color: black;
+  }
+  .price{
+    font-family: 'Quantico';
+  }
+  #myBtn {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 30px;
+  z-index: 99;
+  font-size: 18px;
+  border: none;
+  outline: none;
+  background-color: red;
+  color: white;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 50%;
+}
+.product-name{
+  font-family: 'Sedgwick Ave Display';
+  text-align: center;
+}.product-name-item{
+  font-family: 'Sedgwick Ave Display';
+}
+.navbar-brand{
+  font-family: audiowide;
+}
+.btn{
+  border-radius: 10px;
+}
+#myBtn:hover {
+background: black;
+}</style>
+    <script type="text/javascript">
+var user = '{{request.user}}'
+
+    function getToken(name) {
+        var cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            var cookies = document.cookie.split(';');
+            for (var i = 0; i < cookies.length; i++) {
+                var cookie = cookies[i].trim();
+                // Does this cookie string begin with the name we want?
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+    var csrftoken = getToken('csrftoken')
+
+    function getCookie(name) {
+        // Split cookie string and get all individual name=value pairs in an array
+        var cookieArr = document.cookie.split(";");
+
+        // Loop through the array elements
+        for(var i = 0; i < cookieArr.length; i++) {
+            var cookiePair = cookieArr[i].split("=");
+
+            /* Removing whitespace at the beginning of the cookie name
+            and compare it with the given string */
+            if(name == cookiePair[0].trim()) {
+                // Decode the cookie value and return
+                return decodeURIComponent(cookiePair[1]);
+            }
+        }
+
+        // Return null if not found
+        return null;
+    }
+    var cart = JSON.parse(getCookie('cart'))
+
+    if (cart == undefined){
+      cart = {}
+      console.log('Cart Created!', cart)
+      document.cookie ='cart=' + JSON.stringify(cart) + ";domain=;path=/"
+    }
+    console.log('Cart:', cart)
+  
+    </script>
+
+</head>
+<body>
+
+    <nav class="navbar  navbar-light bg-light navbar-expand-lg">
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <a class="navbar-brand" href="{% url 'store' %}">ZEUS</a>
+    
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item active">
+            <a class="nav-link" href="{% url 'store' %}"><i style='font-size:24px' class='fas'>&#xf54f;</i>
+ Store <span class="sr-only">(current)</span></a>
+          </li> 
+           <li class="nav-item">
+          <div class="dropdown">
+  <button class="btn dropdown-toggle nav-link" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+ <i style='font-size:24px' class='fas'>&#xf674;</i>
+
+ Contact us  </button>
+  <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+    <a class="dropdown-item" href="mailto:">Email us</a>
+    <a class="dropdown-item" href="tel:+212">Call us</a>
+    <a class="dropdown-item" href="{% url 'map' %}">Meet us</a>
+  </div>
+ 
+</div>
+          </li>
+     
+        </ul>
+        <div class="form-inline my-2 my-lg-0">
+           
+            
+            <a href="{% url 'cart' %}">
+<i class="material-icons" id="cart-icon" style="    color: black;
+width: 30px">&#xe547;</i></a>
+            <p id="cart-total">{{cartItems}}</p>
+
+        </div>
+      </div>
+    </nav>
+
+     <div class="container">
+            <br>
+            {% block content %}
+
+
+            {% endblock content %}
+         </div>
+
+
+    <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+
+    <script type="text/javascript" src="{% static 'js/cart.js' %}"></script>
+</body>
+</html>
