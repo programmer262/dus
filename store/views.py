@@ -1,9 +1,24 @@
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.http import JsonResponse
 import json
 import datetime
 from .models import * 
 from .utils import cookieCart, cartData, guestOrder
+from django.contrib.auth import authenticate, login, logout
+from .forms import *
+from django.contrib.auth.models import User 
+
+
+def home(request):
+    data = cartData(request)
+
+    cartItems = data['cartItems']
+    order = data['order']
+    items = data['items']
+    products =  Product.objects.all().order_by('?')
+    sliders = home_sliders.objects.all()
+    context = {'products':products, 'cartItems':cartItems,'sliders':sliders}
+    return render(request,'home.html',context)
 
 def store(request):
     data = cartData(request)
@@ -11,12 +26,15 @@ def store(request):
     cartItems = data['cartItems']
     order = data['order']
     items = data['items']
-
-    products = Product.objects.all()
-    context = {'products':products, 'cartItems':cartItems}
+    categorie = request.GET.get('categorie')
+    if categorie == None:
+        products = Product.objects.all()
+    else:
+        products = Product.objects.filter(categorie__nom=categorie)
+    categories = Category.objects.all()
+    context = {'products':products, 'cartItems':cartItems,'categories':categories}
     return render(request, 'store.html', context)
-
-
+    
 def cart(request):
     data = cartData(request)
 
@@ -94,16 +112,32 @@ def processOrder(request):
 
     return JsonResponse('Payment submitted..', safe=False)
 
-def view(request):
+def view(request,pk):
     data = cartData(request)
-
+    product = Product.objects.get(id=pk)
     cartItems = data['cartItems']
     order = data['order']
     items = data['items']
+    comments = product.comments.filter(active=True)
+    new_comment = None
+    if request.method == 'POST':
+# A comment was posted
+        form = CommentForm(data=request.POST)
+        if form.is_valid():
+# Create Comment object but don't save to database yet
+            new_comment = form.save(commit=False)
+# Assign the current post to the comment
+            new_comment.product = product
+# Save the comment to the database
+            new_comment.save()
+            return redirect('store')
+    else:
+        form = CommentForm()
 
-    products = Product.objects.all()
-    context = {'products':products, 'cartItems':cartItems}
+    context = {'product':product, 'cartItems':cartItems,'comments': comments,'new_comment': new_comment,'form': form}
     return render(request, 'view.html', context)
+from django.contrib.auth.decorators import login_required
+@login_required
 def map(request):
     data = cartData(request)
 
@@ -112,6 +146,18 @@ def map(request):
     items = data['items']
 
     products = Product.objects.all()
-
-    context = {'products':products, 'cartItems':cartItems}
+    orders = OrderItem.objects.all()
+    
+    context = {'products':products, 'cartItems':cartItems,'orders':orders}
     return render(request, 'map.html', context)
+def contact(request):
+    data = cartData(request)
+    cartItems = data['cartItems']
+    contact = ContactForm()
+    if request.method == 'POST':
+        contact = ContactForm(request.POST)
+        if contact.is_valid():
+            contact.save()
+            return redirect('home')
+    context ={'contact':contact,'cartItems':cartItems}
+    return render(request,'contact.html',context)

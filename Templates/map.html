@@ -1,10 +1,35 @@
-{% extends 'store/main.html' %}{% load static %} {% block content %}
+{% extends 'main.html' %}{% load static %} {% block content %}
 
-
-<h1><a href="{% url 'store' %}"><i style='font-size:24px' class='fas'>&#xf0a8;</i>
-Back to store</a></h1>
-
-
+<div class="row">
+    {% for order in  orders %}
+    <div class="col-lg-4">
+        
+      <img style="height:auto;" class="thumbnail" src="{{order.product.imageURL}}" alt="Product">
+        <div class="box-element product">
+            <h5 class="product-name">
+                <strong>
+                    <i>{{order.product.name}}</i>
+                </strong>
+            </h5>
+            <p>order number = </p>{{order.id}}</p><br>
+            <h6>quantity = {{order.quantity}}</h6>
+            <hr>
+           
+                <i style="font-size:24px" class="far">&#xf09d;</i>
+                Add to cart
+            </button>
+            <h4 class="price" style="  display: inline;
+float: right;">${{order.quantity}}*{{order.product.price|floatformat:2}}</h4>
+            <br>
+            <br>
+            <a class="btn btn-outline-success" href="{% url 'view' %}">
+                <i style="font-size:24px" class="fas">&#xf530;</i>
+                view
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
 
 
 {% endblock content %}

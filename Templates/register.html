@@ -1,0 +1,30 @@
+{% extends 'main.html' %}
+{% load static %}
+{% block title %} Developers United store | Register {% endblock title %}
+{% block content %}<style>
+     p{   display: flex;
+    flex-direction: column;
+    align-content: space-between;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;}
+    .helptext{
+        color: red;
+        font-size: smaller;
+    }
+    input{
+        width: -webkit-fill-available;
+        height: .5in;
+    }
+    form{
+        font-family: monospace;
+    }
+</style>
+<h1>Create a Seller Account</h1>
+<p><b>NOTE:</b>this is just for the seller account and it may take a while to confirm your email adress</p>
+<form method="post">
+{{ user_form.as_p }}
+{% csrf_token %}
+<p><input type="submit" class="btn btn-primary" value="Create my account"></p>
+</form>
+{% endblock %}

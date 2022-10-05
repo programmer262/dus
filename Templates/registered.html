@@ -1,0 +1,8 @@
+{% extends 'main.html' %} {% load static %} {% block title %} Developers United
+store | Registered{% endblock title %} {% block content %}
+<h1>Welcome {{ new_user.first_name }}!</h1>
+<p>
+  Your account has been successfully created. Now you can
+  <a href="{% url 'store' %}">log in</a>.
+</p>
+{% endblock %}

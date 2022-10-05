@@ -39,9 +39,45 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'store.apps.StoreConfig',
-    
+    'sellers',
+    'django_summernote'
 ]
+SUMMERNOTE_THEME = 'bs4'
+SUMMERNOTE_CONFIG = {
+    'width': '100%',
+    'height': 'auto',
+  'summernote': {
+        'fontNames': ['Quantico', 'Piedra','Beth Ellen','Play','Pattaya',],
+        'fontNamesIgnoreCheck': ['Quantico', 'Piedra','Beth Ellen','Play','Pattaya',],
+    },    'toolbar': [
+            ['style', ['style']],
+            ['font', ['bold','italic', 'underline', 'clear','fontsize','fontsizeunit','forecolor','backcolor','subscript']],
+            ['font', ['strikethrough', 'superscript', 'subscript']],
+            ['fontname', ['fontname']],
+            ['color', ['color']],
+            ['para', ['ul', 'ol', 'paragraph']],
+            ['table', ['table']],
+            ['insert', ['link', 'picture', 'video','hr','table']],
+            ['view', ['undo','redo','fullscreen', 'codeview', 'help']],
+        ],
+'css':(   'https://fonts.googleapis.com/css?family=Quantico' ,
 
+
+'https://fonts.googleapis.com/css?family=Sedgwick Ave Display',
+
+
+'https://fonts.googleapis.com/css?family=Beth Ellen',
+
+'https://fonts.googleapis.com/css?family=Play' ,
+
+
+'https://fonts.googleapis.com/css?family=Pattaya' ,
+
+
+'https://fonts.googleapis.com/css?family=Piedra' ,
+),
+
+}
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
@@ -117,6 +153,8 @@ STATIC_URL = '/static/'
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'static')
 ]
+STATIC_ROOT =os.path.join(BASE_DIR, 'staticfiles')
+
 MEDIA_ROOT = os.path.join(BASE_DIR, 'static/images/')
 MEDIA_URL = '/images/'
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'

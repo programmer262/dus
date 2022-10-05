@@ -1,2 +1,92 @@
-{% extends 'store/main.html' %}{% load static %} {% block content %}
-<h1>contact</h1>{% endblock content %}
+{% extends 'main.html' %}
+{% load static %}
+{% block title %} Developers United store | Contact{% endblock title %}
+{% block content %}
+<div id="wrapper">
+    <style>
+        
+        a:hover{
+            text-decoration: none;
+            cursor: pointer;
+        }
+        a address{
+            transition: 500ms ease-in-out;
+            cursor: pointer;
+            text-align: center;
+
+        }
+        a address:hover{
+            color: darkgray;
+            cursor: pointer;
+        }
+    </style>
+    <div data-aos="fade-right" data-aos-duration="3000" class="contact">
+      <img style="width: 300px;" src="{% static 'images/main_images/g990.png' %}" alt="Logo Company">
+      <h4>Developers United </h4><br>
+      <a  href="mailto:developersunitedcompany@gmail.com">
+     <h5>
+        Email:<address>
+            developersunitedcompany@gmail.com
+        </address>
+      </h5>
+       </a>
+      <a href="tel:+212643888132">
+        <h5>
+            Téléphone:
+            <address>
+                +212643888132
+            </address>
+        </h5>
+      </a>
+      
+    </div>
+    <div data-aos="fade-down" data-aos-duration="900" id="contact-form">
+<center><h4 id="contact-title">Developers United | Contact Form</h4></center>
+
+<style>
+    .info{
+        width: 50%;
+        height: auto;
+    }
+    #wrapper{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    #contact-title::after{
+    content:"";
+    margin: auto;
+
+    background-color: black;
+    transition: 5s ease-in;
+    text-align: center;
+    width: 0%;
+    height: 5px;
+    display: block;
+    border-radius: 10px;
+    }
+    #contact-title:hover::after{
+        width: 100%;
+    }
+    form{   
+        display: flex;
+        flex-direction: column;
+        align-items:stretch;
+    }
+    #contact-form{   
+        display: flex;
+        flex-direction: column;
+        align-items:center;
+        width: 50%;
+    }
+
+    </style>
+<form  method="post">
+{% csrf_token %}    {{contact}}         <hr>                         
+    <input  class="text btn btn-outline-primary"  type="submit" value="submit"></div> 
+<br>
+</form></div></div>
+
+{% endblock content %}

@@ -1,67 +1,250 @@
-{% extends 'main.html' %}{% load static %} {% block content %}
-            <h1><a href="{% url 'store' %}"><i style='font-size:24px' class='fas'>&#xf0a8;</i>
-Back to store</a></h1>
-            <button onclick="topFunction()" id="myBtn" title="Go to top"><i style='font-size:24px' class='far'>&#xf35b;</i>
+{% extends 'main.html' %} {% load static %} {% block title %} {{product.name}}
+{% endblock title %} {% block links %}
+<script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css"
+/>
+{% endblock links %} {% block content %}
+
+<!-- Demo styles -->
+<style>
+  html,
+  body {
+    position: relative;
+    height: 100%;
+  }
+
+  body {
+    background: #eee;
+    font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    color: #000;
+    margin: 0;
+    padding: 0;
+  }
+
+  .swiper {
+    width: 100%;
+    height: 100%;
+  }
+
+  .swiper-slide {
+    text-align: center;
+    font-size: 18px;
+    background: #fff;
+
+    /* Center slide text vertically */
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+  }
+
+  .swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #container {
+    display: flex;
+    flex-direction: row;
+  }
+  li {
+    list-style-type: " - ";
+  }
+  #Image-description {
+    display: flex;
+    flex-direction: row;
+  }
+  #second {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    align-items: flex-start;
+    justify-content: space-around;
+    padding: 15px;
+    background-color: rgb(227, 234, 241);
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    align-content: stretch;
+    justify-content: space-around;
+    align-items: stretch;
+    width: 100%;
+    padding: 20px;
+  }
+  .thumbnail {
+    width: 50%;
+    height: auto;
+  }
+  .product {
+    width: 100%;
+  }
+  @media screen and (max-width: 864px) {
+    #container {
+      flex-direction: column;
+    }
+    #Image-description {
+      display: flex;
+      flex-direction: column;
+    }
+    .container {
+      width: 100%;
+    }
+    .thumbnail {
+      width: 100%;
+      height: auto;
+    }
+    .product {
+      width: 100%;
+    }
+  }
+  @media screen and (max-width: 1024px) {
+    #container {
+      flex-direction: column;
+    }
+    .container {
+      width: 100%;
+    }
+    .thumbnail {
+      width: 100%;
+      height: auto;
+    }
+    .product {
+      width: 100%;
+    }
+  }
+</style>
+
+<button onclick="topFunction()" id="myBtn" title="Go to top">
+  <i style="font-size: 24px" class="far">&#xf35b;</i>
 </button>
 
-{% for product in products %}
-      <img style="width: 100%;height:auto;" class="thumbnail" src="{{product.imageURL}}" alt="Product">
-   <div class="box-element product">
-                <button data-product="{{product.id}}" data-action="add" class="btn btn-outline-secondary add-btn update-cart">
-                <i style="float: left;font-size:24px" class="far">&#xf09d;</i>
-                Add to cart
-            </button>  <h4 style="  display: inline;
-float: right;">${{product.price|floatformat:2}}</h4>
+<div id="Image-description" class="container">
+  <div class="swiper mySwiper">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide">
+        <img
+          class="thumbnail"
+          src="{{product.imageURL}}"
+          style="width: 100%; height: auto"
+        />
+      </div>
+    </div>
+    <div class="swiper-pagination"></div>
+  </div>
 
-                
+  <!-- Swiper JS -->
 
-</div><br><br><br>   <br><br>
-    {% endfor %}
-   
+  <!-- Initialize Swiper -->
+  <script>
+    var swiper = new Swiper(".mySwiper", {
+      direction: "vertical",
+      pagination: {
+        el: ".swiper-pagination",
+        clickable: true,
+      },
+    });
+  </script>
+  <div
+    data-aos-anchor="#example-anchor"
+    data-aos-offset="500"
+    data-aos-duration="500"
+    class="box-element product"
+  >
+    <h3 style="font-family: 'Sedgwick Ave Display'">Desciption:</h3>
+    <hr />
+    <p>{{product.Description|safe|linebreaks}}</p>
+    <button
+      data-product="{{product.id}}"
+      data-action="add"
+      class="btn btn-outline-secondary add-btn update-cart"
+    >
+      <i style="font-size: 24px" class="far">&#xf09d;</i>
+      Add to cart
+    </button>
+    <h4 style="display: inline; float: right">
+      ${{product.price|floatformat:2}}
+    </h4>
+  </div>
+</div>
+<div class="container">
+  <div id="second">
+    <div data-aos="fade-right" id="comments">
+      {% with comments.count as total_comments %}
+      <h2>{{ total_comments }} comment{{ total_comments|pluralize }}</h2>
+      {% endwith %} {% for comment in comments %}
+      <div class="comment">
+        <p class="info">Comment {{ forloop.counter }} by: {{ comment.name }}</p>
+        <b>{{ comment.Your_Name }}</b>:{{ comment.Your_Comment|safe|linebreaks}}
+        {{ comment.created }}
+      </div>
+      {% empty %}
+      <p>There are no comments yet.</p>
+      {% endfor %}
+    </div>
+    {% if new_comment %}
+    <h2>Your comment has been added.</h2>
+    {% else %}
+    <div id="adding_comment">
+      <h2>Add a new comment</h2>
+      <form data-aos="fade-left" data-aos-duration="500" method="post">
+        {% csrf_token %} {{ form }}
+        <br />
+        <p>
+          <input
+            style="width: 100%"
+            class="btn btn-primary"
+            type="submit"
+            value="Add comment"
+          />
+        </p>
+      </form>
+      {% endif %}
+    </div>
+    <br /><br /><br />
+    <br /><br />
+  </div>
+</div>
 
+<script type="text/javascript">
+  //Get the button:
+  mybutton = document.getElementById("myBtn");
 
+  // When the user scrolls down 20px from the top of the document, show the button
+  window.onscroll = function () {
+    scrollFunction();
+  };
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    <script type="text/javascript">//Get the button:
-mybutton = document.getElementById("myBtn");
-
-// When the user scrolls down 20px from the top of the document, show the button
-window.onscroll = function() {scrollFunction()};
-
-function scrollFunction() {
-  if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 300) {
-    mybutton.style.display = "block";
-  } else {
-    mybutton.style.display = "none";
+  function scrollFunction() {
+    if (
+      document.body.scrollTop > 20 ||
+      document.documentElement.scrollTop > 300
+    ) {
+      mybutton.style.display = "block";
+    } else {
+      mybutton.style.display = "none";
+    }
   }
-}
 
-// When the user clicks on the button, scroll to the top of the document
-function topFunction() {
-  document.body.scrollTop = 0; // For Safari
-  document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
-}</script>
+  // When the user clicks on the button, scroll to the top of the document
+  function topFunction() {
+    document.body.scrollTop = 0; // For Safari
+    document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
+  }
+</script>
 {% endblock content %}

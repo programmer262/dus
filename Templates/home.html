@@ -1,0 +1,138 @@
+{% extends 'main.html' %}
+{% load static %}
+{% block title %} Developers United store | Home{% endblock title %}
+{% block content %}
+<style>
+.sections{
+  color: #fff;
+}
+#Section1{
+box-shadow:0 0 0 100vmax var(--bg-color);
+clip-path: inset(0 -100vmax);
+
+}
+.sectin1{
+  padding-top: 10px;
+  padding-bottom: 10px;
+  --bg-color:rgb(71, 0, 82);
+
+  background-color: var(--bg-color);
+  color:white;
+}
+.separator{
+  transform: rotateZ(90deg);
+    border-color: black;
+    width: 100%;
+    border: 3px solid black;
+    border-radius: 15px;
+}
+#tex{
+filter: blur(1.0);}
+      .swiper {
+        width: auto;
+        height: auto;
+      }
+
+      .swiper-slide {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        font-weight: bold;
+        color: #fff;
+      }
+      .swiper-button-prev,.swiper-button-next{
+      color: black;
+      cursor: pointer;
+      }
+      .swiper-pagination-bullet{
+      background-color: black;
+      cursor: pointer;
+      }
+    </style>
+<div class="container">
+<div class="swiper mySwiper">
+  <div class="swiper-wrapper">
+    {% for product in products.all|slice:"0:9" %}
+    <div class="swiper-slide">
+      <div data-aos="zoom-out" data-aos-anchor-placement="top-center" data-aos-easing="linear" data-aos-duration="700" class="card h-100">
+        <img style="width: 20vw;height:auto;" class="thumbnail" src="{{product.imageURL}}" alt="Product">
+        <div style="width: auto;" class="card-body box-element ">
+            <h5 class="product-name">
+                <strong>
+                    <i>{{product.name}}</i>
+                </strong>
+            </h5>
+            <hr>
+            <button data-product="{{product.id}}" data-action="add" class="btn btn-outline-secondary add-btn update-cart">
+                <i style="font-size:24px" class="far">&#xf09d;</i>
+                Add to cart
+            </button>
+            <h4 class="price" style=" font-size: 20px; display: inline;
+      float: right;">${{product.price|floatformat:2}}</h4>
+            <br>
+            <br>
+            <a class="btn btn-outline-success" href="{% url 'view' product.id %}">
+                <i style="font-size:24px" class="fas">&#xf530;</i>
+                view
+            </a>
+        </div>  </div>
+      </div>{% endfor %}
+
+  </div>
+  <div class="swiper-pagination"></div>
+
+</div>
+
+</div>
+
+<div id="Section1" class="sectin1" class="container mt-5">
+  <div style="    display: flex;
+  align-items: baseline;
+  align-content: center;
+  justify-content: center;
+  flex-wrap: wrap;
+" class="row">
+    <div data-aos-duration="1500" data-aos="zoom-in" id="tex" class="col-sm-6">
+      <div class="section">
+      <h3 style="color: #fff;">Column 2</h3>
+      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit...</p>
+      <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris...</p>,    </div>
+    </div>
+    <div style="background-color:rgb(255, 195, 135); padding: 20px;box-shadow: -10px -10px 10px grey;" data-aos-duration="1500" data-aos="zoom-out" class="col-sm-6">
+  
+      <h3>Developers United:</h3>
+      <p>We are a company of developers, logo designer , beatmakers, video editors,  that can build you perfect web apps,mobile apps,desktop apps, design a</p>
+  
+    </div>
+
+  
+  </div>
+</div>
+<div class="section">
+  <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit...</p>
+  <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris...</p>,    </div>
+</div>
+<!-- Swiper JS -->
+<script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+ 
+<!-- Initialize Swiper -->
+<script>
+      var swiper = new Swiper(".mySwiper", {
+        grabCursor: true,
+        spaceBetween: 30,
+        slidesPerView: 3,
+        centeredSlides: true,
+        autoplay: {
+          delay: 800,
+          disableOnInteraction: false,
+        },        loop:true,
+        pagination: {
+          el: ".swiper-pagination",
+          clickable:true,
+        },
+
+      });
+</script>
+
+{% endblock content %}

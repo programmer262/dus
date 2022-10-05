@@ -1,30 +1,166 @@
-{% extends 'main.html' %}{% load static %} {% block content %}
-<div class="row">
-    {% for product in products %}
-    <div class="col-lg-4">
-        
-      <img style="height:auto;" class="thumbnail" src="{{product.imageURL}}" alt="Product">
-        <div class="box-element product">
-            <h5 class="product-name">
-                <strong>
-                    <i>{{product.name}}</i>
-                </strong>
-            </h5>
-            <hr>
-            <button data-product="{{product.id}}" data-action="add" class="btn btn-outline-secondary add-btn update-cart">
-                <i style="font-size:24px" class="far">&#xf09d;</i>
-                Add to cart
-            </button>
-            <h4 class="price" style="  display: inline;
-float: right;">${{product.price|floatformat:2}}</h4>
-            <br>
-            <br>
-            <a class="btn btn-outline-success" href="{% url 'view' %}">
-                <i style="font-size:24px" class="fas">&#xf530;</i>
-                view
-            </a>
+{% extends 'main.html' %}{% load static %} {% block title %} Developers United
+Store | Our Products {% endblock title %} {% block links %}
+<link
+  href="https://fonts.googleapis.com/css?family=Carrois Gothic"
+  rel="stylesheet"
+/>{% endblock links %} {% block content %}
+
+<style>
+  .product-name::after {
+    content: "";
+    display: block;
+    transition: 0.5s;
+    width: 0%;
+    height: 2px;
+    margin: auto;
+    background: black;
+    border-radius: 10px;
+  }
+
+  li.list-group-item a {
+    color: rgb(97, 51, 2);
+    text-transform: capitalize;
+    text-underline-position: below;
+    font-weight: bold;
+    font-family: "Beth Ellen";
+    transition: 1s;
+  }
+
+  li.list-group-item a:hover {
+    text-decoration: none;
+    cursor: pointer;
+    color: grey;
+  }
+
+  .product-name {
+    letter-spacing: 1.5px;
+    text-size-adjust: auto;
+    text-decoration-color: bisque;
+    text-decoration: wavy;
+  }
+
+  .product-name:hover::after {
+    width: 25%;
+  }
+</style>
+<div class="slider" id="productsgallery">
+  <div class="row">
+    <div class="col-md-3">
+      <div class="card">
+        <div
+          style="background: white; text-align: center; font-family: 'Bangers'"
+          data-aos="zoom-in"
+          data-aos-duration="500"
+          class="card-header"
+        >
+          Categories
         </div>
+        <ul
+          style="text-align: center"
+          data-aos="zoom-in"
+          data-aos-duration="500"
+          class="list-group list-group-flush"
+        >
+          <li class="list-group-item">
+            <a id="gallery" href="{% url 'store' %}">All</a>
+          </li>
+          {% for categorie in categories %}
+          <li class="list-group-item">
+            <a
+              class="gallery"
+              href="{% url 'store' %}?categorie={{categorie.nom}}"
+            >
+              {{categorie.nom}}
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
     </div>
-    {% endfor %}
+
+    <div class="col-md-9">
+      <div class="row">
+        {% for product in products %}
+
+        <div class="col-lg-4">
+          <div
+            style="border-top-right-radius: 20px; border-top-left-radius: 20px"
+            data-aos="zoom-out"
+            data-aos-anchor-placement="top-center"
+            data-aos-easing="linear"
+            data-aos-duration="700"
+            class="card h-100"
+          >
+            <img
+              style="
+                height: auto;
+                border-top-right-radius: 20px;
+                border-top-left-radius: 20px;
+              "
+              class="thumbnail"
+              src="{{product.imageURL}}"
+              alt="Product"
+            />
+            <div
+              style="
+                border-bottom-right-radius: 20px;
+                border-bottom-left-radius: 20px;
+              "
+              class="card-body box-element product"
+            >
+              <h5 class="product-name">
+                <strong>
+                  <i>{{product.name}}</i>
+                </strong>
+              </h5>
+              <hr />
+              <button
+                style="font-size: 14px"
+                data-product="{{product.id}}"
+                data-action="add"
+                class="btn btn-outline-secondary add-btn update-cart"
+              >
+                <img
+                  style="width: 20%"
+                  src="{% static 'images/credit_card icon.svg' %}"
+                  alt=""
+                />
+                Add to cart
+              </button>
+              <h4
+                class="price"
+                style="
+                  font-size: 20px;
+                  display: inline;
+                  float: right;
+                  font-family: 'Carrois Gothic';
+                "
+              >
+                ${{product.price|floatformat:2}}
+              </h4>
+              <br />
+              <br />
+              <a
+                style="font-size: 14px"
+                class="btn btn-outline-success"
+                href="{% url 'view' product.id %}"
+              >
+                <img
+                  style="width: 25px"
+                  src="{% static 'images/eye.svg' %}"
+                  alt=""
+                />
+                view
+              </a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <script>
+        AOS.init();
+      </script>
+      {% endblock content %}
+    </div>
+  </div>
 </div>
-{% endblock content %}
