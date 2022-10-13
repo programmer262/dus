@@ -1,5 +1,8 @@
-{% extends 'main.html' %} {% block title %}Developers United | Checkout {%
-endblock title %} {% load static %} {% block content %}
+{% extends 'main.html' %}{% load static %}
+ {% block title %}
+Developers United | Checkout 
+{% endblock title %} 
+ {% block content %}
 <div class="row">
   <div class="col-lg-6">
     <div class="box-element" id="form-wrapper">
@@ -137,7 +140,7 @@ endblock title %} {% load static %} {% block content %}
     </div>
   </div>
 </div>
-<script src="https://www.paypal.com/sdk/js?client-id=AdHqENDlrZ0QO4RJVTT7T4nt5Ltr2VwLevFR1KgCpetEJbw4j0GCGvYnb-tPh1MPVrboZBjrdFycEJva&currency=USD"></script>
+<script src="https://www.paypal.com/sdk/js?client-id=AdHqENDlrZ0QO4RJVTT7T4nt5Ltr2VwLevFR1KgCpetEJbw4j0GCGvYnb-tPh1MPVrboZBjrdFycEJva&currency=EUR"></script>
 <script>
   var total = "{{order.get_cart_total|floatformat:2}}";
   // Render the PayPal button into #paypal-button-container
