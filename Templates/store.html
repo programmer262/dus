@@ -85,7 +85,7 @@ Store | Our Products {% endblock title %} {% block links %}
         <div class="col-lg-4">
           <div
             style="border-top-right-radius: 20px; border-top-left-radius: 20px"
-            data-aos="zoom-out"
+            data-aos="zoom-in"
             data-aos-anchor-placement="top-center"
             data-aos-easing="linear"
             data-aos-duration="700"
@@ -140,17 +140,14 @@ Store | Our Products {% endblock title %} {% block links %}
               </h4>
               <br />
               <br />
-              <a
-                style="font-size: 14px"
-                class="btn btn-outline-success"
-                href="{% url 'view' product.id %}"
+              <a          href="{% url 'view' product.id %}"
               >
+              <button style="font-size: 14px" class="btn btn-outline-success">
                 <img
                   style="width: 25px"
                   src="{% static 'images/eye.svg' %}"
                   alt=""
-                />
-                view
+                />View</button>
               </a>
             </div>
           </div>
@@ -160,7 +157,8 @@ Store | Our Products {% endblock title %} {% block links %}
       <script>
         AOS.init();
       </script>
-      {% endblock content %}
+     
     </div>
   </div>
 </div>
+ {% endblock content %}

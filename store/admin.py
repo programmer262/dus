@@ -49,7 +49,6 @@ class CommentAdmin(admin.ModelAdmin):
 class ProductAdmin(SummernoteModelAdmin,admin.ModelAdmin):
         list_display = ('name','digital','price','categorie')
         actions = [export_to_csv]
-        
         sortable_by=["price"] 
         list_filter = ["categorie","price","digital"]
 @admin.register(ShippingAddress)
