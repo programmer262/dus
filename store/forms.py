@@ -2,6 +2,7 @@ from django.forms import ModelForm
 from django import forms
 from .models import *
 from django.contrib.auth.models import User as us
+from store.models import Product
 class CommentForm(ModelForm):
     class Meta:
         model = Comment
@@ -12,6 +13,11 @@ class CommentForm(ModelForm):
             'Your_Comment': forms.Textarea(
                 attrs={'placeholder': 'Enter Your comments here','class':'form-control'}),
         }
+class ProductForm(ModelForm):
+    class Meta:
+        model = Product
+        fields='__all__'
+        
 class ContactForm(ModelForm):
     class Meta:
         model = Contact
@@ -22,3 +28,9 @@ class ContactForm(ModelForm):
             'message': forms.Textarea(
                 attrs={'placeholder': 'Enter Your comments here','class':'form-control'}),
         }
+
+class EmailPostForm(forms.Form):
+    name = forms.CharField(max_length=25,required=False,widget=forms.TextInput(attrs={'class':'form-control'}))
+    email = forms.EmailField(required=False,widget=forms.TextInput(attrs={'class':'form-control'}))
+    to = forms.EmailField(required=False,widget=forms.TextInput(attrs={'class':'form-control'}))
+    comments = forms.CharField(required=False,widget=forms.Textarea(attrs={'class':'form-control'}))

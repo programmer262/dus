@@ -1,20 +1,18 @@
-from django.shortcuts import redirect, render
-from django.http import JsonResponse
-import json
-import datetime
-from .models import * 
-from .utils import cookieCart, cartData, guestOrder
-from django.contrib.auth import authenticate, login, logout
-from .forms import *
 from django.contrib.auth.models import User 
-
-
+from django.shortcuts import redirect, render,get_object_or_404
+from django.http import JsonResponse
+from django.contrib.auth import authenticate, login, logout
+from django.core.mail import send_mail
+import datetime
+'''These imports below are the imports from files that i created'''
+from store.models import Product
+from .forms import *
+import json
+from store.models import * 
+from .utils import cookieCart, cartData, guestOrder
 def home(request):
     data = cartData(request)
-
     cartItems = data['cartItems']
-    order = data['order']
-    items = data['items']
     products =  Product.objects.all().order_by('?')
     sliders = home_sliders.objects.all()
     context = {'products':products, 'cartItems':cartItems,'sliders':sliders}
@@ -22,17 +20,14 @@ def home(request):
 
 def store(request):
     data = cartData(request)
-
     cartItems = data['cartItems']
-    order = data['order']
-    items = data['items']
     categorie = request.GET.get('categorie')
     if categorie == None:
         products = Product.objects.all()
     else:
         products = Product.objects.filter(categorie__nom=categorie)
     categories = Category.objects.all()
-    context = {'products':products, 'cartItems':cartItems,'categories':categories}
+    context ={'products':products, 'cartItems':cartItems,'categories':categories}
     return render(request, 'store.html', context)
     
 def cart(request):
@@ -130,7 +125,7 @@ def view(request,pk):
             new_comment.product = product
 # Save the comment to the database
             new_comment.save()
-            return redirect('store')
+            return redirect('store:products')
     else:
         form = CommentForm()
 
@@ -161,3 +156,30 @@ def contact(request):
             return redirect('home')
     context ={'contact':contact,'cartItems':cartItems}
     return render(request,'contact.html',context)
+def post_share(request, post_id):
+# Retrieve post by id
+    post = get_object_or_404(Product, id=post_id)
+    """Forms can reside anywhere in your Django project. The convention
+    is to place them inside a forms.py file for each application.
+Enhancing Your Blog with Advanced Features
+[ 42 ]"""
+    sent = False
+    if request.method == 'POST':
+# Form was submitted
+        form = EmailPostForm(request.POST)
+        if form.is_valid():
+            cd= form.cleaned_data
+            post_url = request.build_absolute_uri(
+            post.get_absolute_url())
+            subject = f"{cd['name']} recommends you see " \
+                      f"{post.name}" 
+            message = f"Read {post.name}with {post.price}$  at {post_url}\n\n" \
+                      f"{cd['name']}\'s comments: {cd['comments']}"
+            send_mail(subject, message, 'DevelopersUnitedStore@gmail.com',
+                      [cd['to']])
+            sent = True
+# ... send email
+    else:
+        form = EmailPostForm()
+    context = {'post': post,'form': form,'sent':sent}
+    return render(request, 'share.html', context)

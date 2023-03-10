@@ -62,13 +62,13 @@ Store | Our Products {% endblock title %} {% block links %}
           class="list-group list-group-flush"
         >
           <li class="list-group-item">
-            <a id="gallery" href="{% url 'store' %}">All</a>
+            <a id="gallery" href="{% url 'store:products' %}">All</a>
           </li>
           {% for categorie in categories %}
           <li class="list-group-item">
             <a
               class="gallery"
-              href="{% url 'store' %}?categorie={{categorie.nom}}"
+              href="{% url 'store:products' %}?categorie={{categorie.nom}}"
             >
               {{categorie.nom}}
             </a>
@@ -140,7 +140,7 @@ Store | Our Products {% endblock title %} {% block links %}
               </h4>
               <br />
               <br />
-              <a          href="{% url 'view' product.id %}"
+              <a          href="{% url 'store:view' product.id %}"
               >
               <button style="font-size: 14px" class="btn btn-outline-success">
                 <img

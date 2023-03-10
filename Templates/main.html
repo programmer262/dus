@@ -223,12 +223,12 @@
         <span class="navbar-toggler-icon"></span>
       </button>
 
-      <a class="navbar-brand" href="{% url 'home' %}"><img style="width:15vw ;" src="{% static 'images/DUS.svg' %}"></a>
+      <a class="navbar-brand" href="{% url 'store:home' %}"><img style="width:15vw ;" src="{% static 'images/DUS.svg' %}"></a>
 
       <div class="collapse navbar-collapse" id="navbarSupportedContent">
         <ul class="navbar-nav mr-auto">
           <li class="nav-item active">
-            <a class="nav-link" href="{% url 'store' %}"
+            <a class="nav-link" href="{% url 'store:products' %}"
               ><img
                 style="width: 24px"
                 src="{% static 'images/Store icon.svg' %}"
@@ -258,9 +258,9 @@
               <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                 <a class="dropdown-item" href="mailto:">Email us</a>
                 <a class="dropdown-item" href="tel:+212">Call us</a>
-                <a class="dropdown-item" href="{% url 'map' %}">Meet us</a>
+                <a class="dropdown-item" href="{% url 'store:map' %}">Meet us</a>
                 <hr class="dropdown-divider" />
-                <a class="dropdown-item" href="{% url 'contact' %}"
+                <a class="dropdown-item" href="{% url 'store:contact' %}"
                   >Contact form</a
                 >
               </div>
@@ -268,7 +268,7 @@
           </li>
         </ul>
         <div class="form-inline my-2 my-lg-0">
-          <a href="{% url 'cart' %}">
+          <a href="{% url 'store:cart' %}">
             <img
               src="{% static 'images/shopping_cart icon.svg' %}"
               id="cart-icon"

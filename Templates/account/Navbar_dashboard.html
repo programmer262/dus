@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+  <head>
+    <title>{% block title %}{% endblock title %}</title>
+    {% block Links %}{% endblock Links %}
+    <link
+    href="https://fonts.googleapis.com/css?family=Audiowide"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/icon?family=Material+Icons"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css?family=Calligraffitti"
+    rel="stylesheet"
+  />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  {% block links %}{% endblock links %}
+  <link
+    href="https://fonts.googleapis.com/css?family=Quantico"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css?family=Sedgwick Ave Display"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css?family=Beth Ellen"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css?family=Play"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css?family=Pattaya"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css?family=Piedra"
+    rel="stylesheet"
+  />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1"
+  />
+  <link
+    rel="stylesheet"
+    href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
+    integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh"
+    crossorigin="anonymous"
+  />
+  <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+  <link
+    rel="stylesheet"
+    type="text/css"
+    href="{% static 'css/main1.css' %}"
+  />
+  <style>
+    #password_change{
+    background-color: rgb(15 140 74);
+    border-color: #fff;
+    color: #fff;
+    transition: .7s;
+    }
+    #password_change:hover{
+      border-color:  rgb(15 140 74);
+    color:  rgb(15 140 74);
+    background-color: #fff;
+
+    }
+  </style>
+  <link
+    rel="stylesheet"
+    type="text/css"
+    href="{% static 'css/swiper.css' %}"
+  />
+  <script src="{% static 'js/swiper.js' %}"></script>
+  
+</head>
+<body>
+    <nav class="navbar navbar-light  navbar-expand-lg">
+        <button
+        class="navbar-toggler"
+        type="button"
+        data-toggle="collapse"
+        data-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <a class="navbar-brand" href="{% url 'store:home' %}"><img style="width:15vw ;" src="{% static 'images/DUS.svg' %}"></a>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item active">
+            <a class="nav-link" href="{% url 'store:products' %}"
+              ><img
+                style="width: 24px"
+                src="{% static 'images/Store icon.svg' %}"
+                alt="Our Products"
+              />
+              Our Products<span class="sr-only">(current)</span></a
+            >
+          </li></ul>
+          <a href="{% url 'password_change' %}"> <button id="password_change"class="btn btn-warning">Change password</button></a> 
+          &nbsp;<a href="{% url 'edit' %}"> <button class="btn btn-success">edit</button></a> 
+         &nbsp; <a href="{% url 'logout' %}"> <button class="btn btn-danger">Logout</button></a> 
+        </div>
+
+    </nav>
+    <div>{% block content %}{% endblock content %}</div>
+</body>
+</html>

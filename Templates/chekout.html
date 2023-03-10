@@ -82,14 +82,7 @@ Developers United | Checkout
               placeholder="+code number673849309"
             />
           </div>
-          <div class="form-field">
-            <input
-              class="form-control"
-              type="text"
-              name="livraison"
-              placeholder="Card Or In delevery"
-            />
-          </div>
+   
         </div>
 
         <hr />
@@ -111,7 +104,7 @@ Developers United | Checkout
 
   <div class="col-lg-6">
     <div class="box-element">
-      <a class="btn btn-outline-dark" href="{% url 'cart' %}"
+      <a class="btn btn-outline-dark" href="{% url 'store:cart' %}"
         >&#x2190; Back to Cart</a
       >
       <hr />
@@ -140,12 +133,10 @@ Developers United | Checkout
     </div>
   </div>
 </div>
-<script src="https://www.paypal.com/sdk/js?client-id=AdHqENDlrZ0QO4RJVTT7T4nt5Ltr2VwLevFR1KgCpetEJbw4j0GCGvYnb-tPh1MPVrboZBjrdFycEJva&currency=EUR"></script>
+<script src="https://www.paypal.com/sdk/js?client-id=AT0sWy9RPum0sTRTCnX2fyBsf7vtd91rx6vUiciuowCV1gfVD4dk6b9Q2aEhHKPyw0ix856WOyKrEYL0&currency=USD"></script>
 <script>
   var total = "{{order.get_cart_total|floatformat:2}}";
-  // Render the PayPal button into #paypal-button-container
-  paypal
-    .Buttons({
+  paypal.Buttons({
       // Set up the transaction
       createOrder: function (data, actions) {
         return actions.order.create({
@@ -158,11 +149,8 @@ Developers United | Checkout
           ],
         });
       },
-
-      // Finalize the transaction
       onApprove: function (data, actions) {
         return actions.order.capture().then(function (details) {
-          // Show a success message to the buyer
           submitFormData();
         });
       },
@@ -181,9 +169,7 @@ Developers United | Checkout
   }
 
   if (shipping == "False" && user != "AnonymousUser") {
-    //Hide entire form if user is logged in and shipping is false
     document.getElementById("form-wrapper").classList.add("hidden");
-    //Show payment if logged in user wants to buy an item that does not require shipping
     document.getElementById("payment-info").classList.remove("hidden");
   }
 
@@ -195,9 +181,6 @@ Developers United | Checkout
     document.getElementById("payment-info").classList.remove("hidden");
   });
 
-  /*  document.getElementById('make-payment').addEventListener('click', function(e){
-            submitFormData()
-        })*/
 
   function submitFormData() {
     console.log("Payment button clicked");
@@ -240,7 +223,7 @@ Developers United | Checkout
     fetch(url, {
       method: "POST",
       headers: {
-        "Content-Type": "applicaiton/json",
+        "Content-Type": "application/json",
         "X-CSRFToken": csrftoken,
       },
       body: JSON.stringify({ form: userFormData, shipping: shippingInfo }),
@@ -249,11 +232,9 @@ Developers United | Checkout
       .then((data) => {
         console.log("Success:", data);
         alert("Transaction completed");
-
         cart = {};
         document.cookie = "cart=" + JSON.stringify(cart) + ";domain=;path=/";
-
-        window.location.href = "{% url 'store' %}";
+        window.location.href = "{% url 'store:products' %}";
       });
   }
 </script>

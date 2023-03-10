@@ -1,0 +1,10 @@
+0000000000000000000000000000000000000000 8bdf77b112f2ebe3b8c138fdae2fd703b3435ab4 programmer262 <achraf12chahin@gmail.com> 1631578916 +0100	commit (initial): first commit
+8bdf77b112f2ebe3b8c138fdae2fd703b3435ab4 8bdf77b112f2ebe3b8c138fdae2fd703b3435ab4 programmer262 <achraf12chahin@gmail.com> 1631578917 +0100	Branch: renamed refs/heads/master to refs/heads/main
+8bdf77b112f2ebe3b8c138fdae2fd703b3435ab4 08a3a061c2b9042db2ca5a307596f5e9d845ab8b ACHRAF CHAHIN <achraf12chahin@gmail.com> 1665001197 +0100	commit: Adding all the features
+08a3a061c2b9042db2ca5a307596f5e9d845ab8b 08a3a061c2b9042db2ca5a307596f5e9d845ab8b ACHRAF CHAHIN <achraf12chahin@gmail.com> 1665002665 +0100	Branch: renamed refs/heads/main to refs/heads/main
+08a3a061c2b9042db2ca5a307596f5e9d845ab8b 6b7fcbe8e2b1f608bb1665b86ddbb025e52cca63 ACHRAF CHAHIN <achraf12chahin@gmail.com> 1665010015 +0100	commit (merge): store
+6b7fcbe8e2b1f608bb1665b86ddbb025e52cca63 5ef4362817d38a2d404e748f47b17a5f225c8591 ACHRAF CHAHIN <achraf12chahin@gmail.com> 1665011858 +0100	commit: store
+5ef4362817d38a2d404e748f47b17a5f225c8591 066955eb8badf3958ddf018d2fe78c5e1ef147c1 ACHRAF CHAHIN <achraf12chahin@gmail.com> 1665161290 +0100	commit: fixing homepage
+066955eb8badf3958ddf018d2fe78c5e1ef147c1 cd9f3e6a86a6e336e754e40aec0fb88326a446ce ACHRAF CHAHIN <achraf12chahin@gmail.com> 1665161374 +0100	pull origin main: Merge made by the 'ort' strategy.
+cd9f3e6a86a6e336e754e40aec0fb88326a446ce d6e38e6e5307147af89d57d5e286687388de7bf9 ACHRAF CHAHIN <achraf12chahin@gmail.com> 1665704460 +0100	commit: scaling up the logo
+d6e38e6e5307147af89d57d5e286687388de7bf9 e2545b7c6f2bdb21178c4e51777441b745da0a55 ACHRAF CHAHIN <achraf12chahin@gmail.com> 1667683899 +0100	commit: second commit
