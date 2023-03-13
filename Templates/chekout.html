@@ -70,8 +70,8 @@ Developers United | Checkout
               type="text"
               name="country"
               value="Maroc"
-              placeholder="MA;EG;EN;TR;"
-            />
+              class="disabled"
+                />
           </div>
           <div class="form-field">
             <input
@@ -133,7 +133,7 @@ Developers United | Checkout
     </div>
   </div>
 </div>
-<script src="https://www.paypal.com/sdk/js?client-id=AT0sWy9RPum0sTRTCnX2fyBsf7vtd91rx6vUiciuowCV1gfVD4dk6b9Q2aEhHKPyw0ix856WOyKrEYL0&currency=USD"></script>
+<script src="https://www.paypal.com/sdk/js?client-id=ARw7Py4SNFbDydlOFKXOm0XKvT1o1fvG61nOyQ3HoqULESpGM_9TjeGOr14DWREi_2aNUFjCg4n4_6QQ&currency=USD"></script>
 <script>
   var total = "{{order.get_cart_total|floatformat:2}}";
   paypal.Buttons({
