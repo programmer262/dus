@@ -65,9 +65,10 @@
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;">
+{% if user.profile.picture %}
 <img style="border-radius:50%;width: 35%;height:calc(width);" src="{{user.profile.picture.url}}" alt="Profile photo">
 <a href="{{user.profile.picture.url}}"><button class="btn btn-primary">View Picture</button></a>
-    </div>
+ {% endif %}   </div>
 
   </div>
 </section>
