@@ -119,12 +119,8 @@ WSGI_APPLICATION = 'amine.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'railway',
-        'USER': 'postgres',
-        'PASSWORD': '2ObwcC7DcAfH6KIDTlSm',
-        'HOST': 'containers-us-west-176.railway.app',
-        'PORT': '8011'  
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
 
