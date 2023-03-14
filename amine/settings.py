@@ -11,7 +11,12 @@ https://docs.djangoproject.com/en/3.1/ref/settings/
 """
 import os
 from pathlib import Path
+EMAIL_HOST = 'smtp.gmail.com'
 
+EMAIL_HOST_USER = 'developersunitedstore@gmail.com'
+EMAIL_HOST_PASSWORD = 'gpxj rtqe lyvi wmvu'
+EMAIL_PORT = 465
+EMAIL_USE_SSL = True
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -27,11 +32,14 @@ DEBUG = True
 
 ALLOWED_HOSTS = ['developers-united.herokuapp.com','127.0.0.1','localhost']
 
-
+LOGIN_REDIRECT_URL = 'dashboard'
+LOGIN_URL = 'login'
+LOGOUT_URL = 'logout'
 # Application definition
 
 INSTALLED_APPS = [
     'jazzmin',
+    'accounts',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -39,8 +47,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'store.apps.StoreConfig',
-    'sellers',
-    'django_summernote'
+    'django_summernote',
 ]
 SUMMERNOTE_THEME = 'bs4'
 SUMMERNOTE_CONFIG = {

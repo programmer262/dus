@@ -1,0 +1,41 @@
+{% extends "account/Navbar_dashboard.html" %}
+{% block title %}Edit Account{% endblock title %}
+{% load static %}
+{% block Links %}
+<style>
+    #btn-primary{
+    color: #fff;
+    background-color: darkcyan;
+    border-color: #fff;;
+    }
+    #btn-primary:hover{
+        color:darkcyan !important;
+        background-color:#fff !important;
+        border-color: darkcyan !important;
+    }
+</style>
+{% endblock Links %}
+
+{% block content %}
+
+<div class="container">
+    <a href="{% url 'dashboard' %}"><button class="btn btn-primary"id="btn-primary">
+        Back to Dashboard
+    </button></a>
+    <h1>Edit your account</h1>
+ <p>You can edit your account using the following form:</p>
+ <form method="post" enctype="multipart/form-data">
+ {{ user_form.as_p }}
+ {{ profile_form.as_p }}
+ {% csrf_token %}
+ <p>
+    <h1></h1>
+    <img src="{{user.profile.picture.url}}" width="100%" alt=""><input class="btn btn-success" type="submit" value="Save changes"></p>
+ </form>
+</div>
+ <script>
+    let dis= document.querySelector(".navbar");
+    dis.style.display="none"
+
+ </script>
+ {% endblock content %}

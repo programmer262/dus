@@ -1,0 +1,69 @@
+{% extends "main.html" %}
+{% load static %}
+{% block title %} Registration Page{% endblock title %}
+{% block links %}
+<link rel="stylesheet" href="{% static 'css/register.css' %}">
+{% endblock links %}
+{% block content %}
+
+<div class="row">
+    <div class="col">
+        <img style="width:100%" src="{% static 'images/DUS.svg' %}" alt="Developers United Logo">
+      <div id="contact-info"> <h4 style="line-height: 2vw;text-align: center;"><b><i>Developers United :</i></b></h4><br>
+      <a  href="mailto:developersunitedcompany@gmail.com">
+        <h5>
+            Email:<address>developersunitedcompany@gmail.com<br>
+                
+            </address>
+          </h5>   
+       </a>
+       <a href="mailto:developers-united@outlook.com">
+        <h5>Email:<address>developers-united@outlook.com<br></address>
+          </h5>
+       </a>
+       <a href="tel:+212643888132">
+        <h5>
+            Téléphone:
+            <address>
+                +212643888132
+            </address>
+        </h5>
+      </a>
+      <a href="tel:+212645987139">
+        <h5>
+            Téléphone:
+            <address>
+                +212645987139
+            </address>
+        </h5>
+      </a>
+    </div> 
+      
+    
+    </div>
+    <div class="col">
+<form  method="post">
+<h1>Create an account</h1>
+<p>Please, sign up using the following form:</p>
+{{ user_form.as_p }}
+{% csrf_token %}
+<p><input class="btn btn-success" type="submit" value="Create my account"></p>
+</form></div>
+</div>
+<script>
+   element = document.getElementById("id_username")
+   element.classList.add("form-control")   
+   element1 = document.getElementById("id_password")
+   element1.classList.add("form-control")   
+   element2 = document.getElementById("id_password2")
+   element2.classList.add("form-control")   
+   element3 = document.getElementById("id_first_name")
+   element3.classList.add("form-control")   
+   element5 = document.getElementById("id_last_name")
+   element5.classList.add("form-control")
+   element4 = document.getElementById("id_email")
+   element4.classList.add("form-control")
+   contact_info= document.getElementsById("contact-info");
+   contact_info.classList.add("contact")
+</script>
+{% endblock content %}

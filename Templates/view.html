@@ -241,6 +241,9 @@
     <h3 style="font-family: 'Sedgwick Ave Display'">Desciption:</h3>
     <hr />
     <p>{{product.Description|safe|linebreaks}}</p>
+    <a href="{% url 'store:post_share' product.id %}">
+      Share this post
+      </a>
     <button
       data-product="{{product.id}}"
       data-action="add"
@@ -252,6 +255,8 @@
     <h4 style="display: inline; float: right">
       ${{product.price|floatformat:2}}
     </h4>
+
+
   </div>
 </div>
 <!-- Swiper JS -->
@@ -278,7 +283,6 @@
     },
   });
 </script>
-
 <div class="container">
   <div id="second">
     <div data-aos="fade-right" id="comments">
@@ -290,7 +294,6 @@
         <b>{{ comment.Your_Name }}</b>:{{ comment.Your_Comment|safe|linebreaks}}
         {{ comment.created }}
       </div>
-      
       <p>There are no comments yet.</p>
       {% endfor %}
     </div>
@@ -300,21 +303,20 @@
     <div id="adding_comment">
       <h2>Add a new comment</h2>
       <form data-aos="fade-left" data-aos-duration="500" method="post">
-        {% csrf_token %} {{ form }}
-        <br />
+        {% csrf_token %}
+        {{ form }}
+        <br/>
         <p>
-          <input
-            style="width: 100%"
-            class="btn btn-primary"
-            type="submit"
-            value="Add comment"
-          />
+     <input style="width: 100%" class="btn btn-primary" type="submit value="Add comment" />
         </p>
       </form>
       {% endif %}
     </div>
-    <br /><br /><br />
-    <br /><br />
+    <br/>
+    <br/>
+    <br/>
+    <br/>
+    <br/>
   </div>
 </div>
 
@@ -343,5 +345,8 @@
     document.body.scrollTop = 0; // For Safari
     document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
   }
+</script>
+<script>
+  let redi= document.querySelector("#redirect");
 </script>
 {% endblock content %}

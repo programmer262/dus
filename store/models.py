@@ -9,7 +9,9 @@ from django.shortcuts import redirect, render
 from django.http import JsonResponse
 import json
 import datetime
-
+from django.urls import reverse
+from django.conf import settings
+from accounts.models import *
 # Create your models here.
 #this is the profile model for sellers
 
@@ -36,6 +38,7 @@ class Category(models.Model):
         return self.nom
 # Product model
 class Product(models.Model):
+    profile = models.ForeignKey(User, on_delete=models.CASCADE,null=True,blank=True)
     categorie = models.ForeignKey(Category, on_delete=models.SET_NULL,null=True,blank=True,db_index=True)
     name = models.CharField(max_length=200)
     price = models.FloatField()
@@ -57,7 +60,8 @@ class Product(models.Model):
         verbose_name_plural = 'Products'
     def __str__(self):
         return self.name
-
+    def get_absolute_url(self):
+        return reverse('store:view',args=[self.id])
     @property
     def imageURL(self):
         try:

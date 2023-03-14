@@ -111,7 +111,7 @@ Developers United | Checkout
 
   <div class="col-lg-6">
     <div class="box-element">
-      <a class="btn btn-outline-dark" href="{% url 'cart' %}"
+      <a class="btn btn-outline-dark" href="{% url 'store:cart' %}"
         >&#x2190; Back to Cart</a
       >
       <hr />
@@ -140,12 +140,11 @@ Developers United | Checkout
     </div>
   </div>
 </div>
-<script src="https://www.paypal.com/sdk/js?client-id=AdHqENDlrZ0QO4RJVTT7T4nt5Ltr2VwLevFR1KgCpetEJbw4j0GCGvYnb-tPh1MPVrboZBjrdFycEJva&currency=EUR"></script>
+<script src="https://www.paypal.com/sdk/js?client-id=AY_GaJ9PbSofKUdYQJb1sIAQqI8sxPH_WQiM9x7Mo703NO3HnMEGJDeAn2GksuBqvlr1h2o4rnAt2ocF&currency=USD"></script>
 <script>
   var total = "{{order.get_cart_total|floatformat:2}}";
   // Render the PayPal button into #paypal-button-container
-  paypal
-    .Buttons({
+  paypal.Buttons({
       // Set up the transaction
       createOrder: function (data, actions) {
         return actions.order.create({
@@ -253,7 +252,7 @@ Developers United | Checkout
         cart = {};
         document.cookie = "cart=" + JSON.stringify(cart) + ";domain=;path=/";
 
-        window.location.href = "{% url 'store' %}";
+        window.location.href = "{% url 'store:products' %}";
       });
   }
 </script>
