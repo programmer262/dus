@@ -102,7 +102,6 @@ def processOrder(request):
         zipcode=data['shipping']['zipcode'],
         country=data['shipping']['country'],
         phone=data['shipping']['phone'],
-        livraison=data['shipping']['livraison'],
         )
 
     return JsonResponse('Payment submitted..', safe=False)

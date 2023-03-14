@@ -133,16 +133,10 @@ Developers United | Checkout
     </div>
   </div>
 </div>
-<<<<<<< HEAD
 <script src="https://www.paypal.com/sdk/js?client-id=AY_GaJ9PbSofKUdYQJb1sIAQqI8sxPH_WQiM9x7Mo703NO3HnMEGJDeAn2GksuBqvlr1h2o4rnAt2ocF&currency=USD"></script>
 <script>
   var total = "{{order.get_cart_total|floatformat:2}}";
   // Render the PayPal button into #paypal-button-container
-=======
-<script src="https://www.paypal.com/sdk/js?client-id=ARw7Py4SNFbDydlOFKXOm0XKvT1o1fvG61nOyQ3HoqULESpGM_9TjeGOr14DWREi_2aNUFjCg4n4_6QQ&currency=USD"></script>
-<script>
-  var total = "{{order.get_cart_total|floatformat:2}}";
->>>>>>> 2b19d062671882532e1e1ddbab0cf9dc094af088
   paypal.Buttons({
       // Set up the transaction
       createOrder: function (data, actions) {
@@ -205,7 +199,6 @@ Developers United | Checkout
       zipcode: null,
       country: null,
       phone: null,
-      livraison: null,
     };
 
     if (shipping != "False") {
@@ -215,7 +208,6 @@ Developers United | Checkout
       shippingInfo.zipcode = form.zipcode.value;
       shippingInfo.country = form.country.value;
       shippingInfo.phone = form.phone.value;
-      shippingInfo.livraison = form.livraison.value;
     }
 
     if (user == "AnonymousUser") {
@@ -241,10 +233,7 @@ Developers United | Checkout
         alert("Transaction completed");
         cart = {};
         document.cookie = "cart=" + JSON.stringify(cart) + ";domain=;path=/";
-<<<<<<< HEAD
 
-=======
->>>>>>> 2b19d062671882532e1e1ddbab0cf9dc094af088
         window.location.href = "{% url 'store:products' %}";
       });
   }

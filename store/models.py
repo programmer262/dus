@@ -125,7 +125,6 @@ class ShippingAddress(models.Model):
     zipcode = models.CharField(max_length=200, null=False)
     country = models.CharField(max_length=200, null=False)
     phone = models.CharField(max_length=200, null=True)
-    livraison = models.CharField(max_length=50, null=True, blank=True)
     date_added = models.DateTimeField(auto_now_add=True)
     class Meta:
         verbose_name =  'Shipping Adress'
@@ -144,7 +143,6 @@ class Information(models.Model):
     zipcode = models.CharField(max_length=200, null=False)
     country = models.CharField(max_length=200, null=False)
     phone = models.CharField(max_length=200, null=True)
-    livraison = models.CharField(max_length=50, null=True, blank=True)
     date_added = models.DateTimeField(auto_now_add=True)
     def __str__(self):
         return str(self.id)

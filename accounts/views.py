@@ -4,11 +4,7 @@ from django.contrib.auth import authenticate, login
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from .forms import *
-<<<<<<< HEAD
-
-=======
 from store.models import Customer
->>>>>>> 2b19d062671882532e1e1ddbab0cf9dc094af088
 # Create your views here.
 
 from store.models import Product
@@ -59,13 +55,8 @@ def register(request):
             user_form.cleaned_data['password'])
 # Save the User object
             new_user.save()
-<<<<<<< HEAD
-    
-            Profile.objects.create(user=new_user)
-=======
             Profile.objects.create(user=new_user)
             Customer.objects.create(user=new_user)
->>>>>>> 2b19d062671882532e1e1ddbab0cf9dc094af088
             return render(request,
               'account/register_done.html',
               {'new_user': new_user, 'customer':customer  })

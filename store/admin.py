@@ -55,7 +55,7 @@ class ProductAdmin(SummernoteModelAdmin,admin.ModelAdmin):
         list_filter = ["categorie","price","digital"]
 @admin.register(ShippingAddress)
 class ShippingAddressAdmin(admin.ModelAdmin):
-        list_display = ('customer','order','address','city','state','zipcode','country','phone','livraison','date_added',)
+        list_display = ('customer','order','address','city','state','zipcode','country','phone','date_added',)
         actions = [export_to_csv,customer]
 
 admin.site.register(home_sliders)
