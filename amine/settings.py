@@ -31,7 +31,7 @@ SECRET_KEY = 'w7h-$pb#va=kro3_rk_40m$_s44(jeo7(mg(-rzwfk_2h1x8d6'
 DEBUG = True
 
 <<<<<<< HEAD
-ALLOWED_HOSTS = ['developers-united.herokuapp.com','127.0.0.1','localhost']
+ALLOWED_HOSTS = ['dus.up.railway.app','127.0.0.1','localhost']
 =======
 ALLOWED_HOSTS = ['dus.up.railway.app','127.0.0.1','localhost']
 >>>>>>> 2b19d062671882532e1e1ddbab0cf9dc094af088
