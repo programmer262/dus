@@ -28,13 +28,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'w7h-$pb#va=kro3_rk_40m$_s44(jeo7(mg(-rzwfk_2h1x8d6'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = ['dus.up.railway.app','127.0.0.1','localhost']
-<<<<<<< HEAD
-=======
 
->>>>>>> refs/remotes/origin/main
 
 LOGIN_REDIRECT_URL = 'dashboard'
 LOGIN_URL = 'login'
@@ -124,10 +121,7 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'db.sqlite3',
-<<<<<<< HEAD
 
-=======
->>>>>>> refs/remotes/origin/main
     }
 }
 
