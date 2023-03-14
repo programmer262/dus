@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import *
+from store.models import *
 import csv
 from django_summernote.admin import SummernoteModelAdmin
 import datetime

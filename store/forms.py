@@ -34,3 +34,7 @@ class EmailPostForm(forms.Form):
     email = forms.EmailField(required=False,widget=forms.TextInput(attrs={'class':'form-control'}))
     to = forms.EmailField(required=False,widget=forms.TextInput(attrs={'class':'form-control'}))
     comments = forms.CharField(required=False,widget=forms.Textarea(attrs={'class':'form-control'}))
+<<<<<<< HEAD
+=======
+
+>>>>>>> refs/remotes/origin/main

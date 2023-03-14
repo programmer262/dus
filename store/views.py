@@ -4,9 +4,9 @@ from django.http import JsonResponse
 from django.contrib.auth import authenticate, login, logout
 from django.core.mail import send_mail
 import datetime
-'''These imports below are the imports from files that i created'''
+
 from store.models import Product
-from .forms import *
+from store.forms import *
 import json
 from store.models import * 
 from .utils import cookieCart, cartData, guestOrder

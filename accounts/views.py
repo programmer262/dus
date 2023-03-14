@@ -55,6 +55,10 @@ def register(request):
             user_form.cleaned_data['password'])
 # Save the User object
             new_user.save()
+<<<<<<< HEAD
+=======
+
+>>>>>>> refs/remotes/origin/main
             Profile.objects.create(user=new_user)
             Customer.objects.create(user=new_user)
             return render(request,
