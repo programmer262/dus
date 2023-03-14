@@ -34,6 +34,9 @@ class EmailPostForm(forms.Form):
     email = forms.EmailField(required=False,widget=forms.TextInput(attrs={'class':'form-control'}))
     to = forms.EmailField(required=False,widget=forms.TextInput(attrs={'class':'form-control'}))
     comments = forms.CharField(required=False,widget=forms.Textarea(attrs={'class':'form-control'}))
+<<<<<<< HEAD
 class Product(forms.Form):
     class Meta:
         fields = "__all__"
+=======
+>>>>>>> 2b19d062671882532e1e1ddbab0cf9dc094af088

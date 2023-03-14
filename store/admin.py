@@ -32,7 +32,9 @@ export_to_csv.short_description = 'Export to CSV'
 admin.site.site_header = "Programmer262 Demo"
 
 admin.site.register(Customer)
-admin.site.register(Order)
+@admin.register(Order)
+class OrderAdmin(admin.ModelAdmin):
+        list_display = ['customer']
 @admin.register(OrderItem)
 class OrderItemAdmin(admin.ModelAdmin):
         list_display = ('product','order','quantity')

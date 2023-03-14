@@ -29,9 +29,18 @@
  {{ profile_form.as_p }}
  {% csrf_token %}
  <p>
+<<<<<<< HEAD
     <h1></h1>
     <img src="{{user.profile.picture.url}}" width="100%" alt=""><input class="btn btn-success" type="submit" value="Save changes"></p>
  </form>
+=======
+    {% if user.profile.picture %}
+
+    <img src="{{user.profile.picture.url}}" width="100%" alt=""><input class="btn btn-success" type="submit" value="Save changes"></p>
+ {% endif %}
+ <input type="submit" value="Edit" class="btn btn-primary"/>
+</form>
+>>>>>>> 2b19d062671882532e1e1ddbab0cf9dc094af088
 </div>
  <script>
     let dis= document.querySelector(".navbar");
