@@ -38,7 +38,7 @@ class Category(models.Model):
         return self.nom
 # Product model
 class Product(models.Model):
-    profile = models.ForeignKey(User, on_delete=models.CASCADE,null=True,blank=True)
+    profile = models.ForeignKey(Profile, on_delete=models.CASCADE,null=True,blank=True)
     categorie = models.ForeignKey(Category, on_delete=models.SET_NULL,null=True,blank=True,db_index=True)
     name = models.CharField(max_length=200)
     price = models.FloatField()
