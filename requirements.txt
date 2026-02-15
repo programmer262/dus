@@ -19,7 +19,7 @@ celery==5.0.1
 certifi==2020.06.20
 cffi==1.14.3
 chardet==3.0.4
-cleo==0.8.1
+cleo==2.0.0
 click==7.1.2
 click-didyoumean==0.0.3
 click-repl==0.1.6
